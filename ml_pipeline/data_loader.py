@@ -1,4 +1,5 @@
 
+
 from pathlib import Path
 import tensorflow as tf
 
@@ -10,6 +11,35 @@ BATCH_SIZE = 8
 SEED = 42
 
 CLASS_NAMES = ["NORMAL", "PNEUMONIA"]
+IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png"}
+
+
+def count_images(folder):
+    return sum(
+        1
+        for file in folder.iterdir()
+        if file.is_file()
+        and file.suffix.lower() in IMAGE_EXTENSIONS
+    )
+
+
+def get_class_weights():
+    train_dir = DATA_DIR / "train"
+
+    counts = {
+        index: count_images(train_dir / class_name)
+        for index, class_name in enumerate(CLASS_NAMES)
+    }
+
+    total = sum(counts.values())
+
+    if total == 0 or any(count == 0 for count in counts.values()):
+        raise ValueError("Training dataset is empty or a class has no images.")
+
+    return {
+        index: total / (len(CLASS_NAMES) * count)
+        for index, count in counts.items()
+    }
 
 
 def load_datasets(batch_size=BATCH_SIZE):
@@ -49,16 +79,3 @@ def load_datasets(batch_size=BATCH_SIZE):
     print("1 = PNEUMONIA")
 
     return train_ds, val_ds, test_ds
-
-
-def get_class_weights():
-    # Calculated from training image counts only
-    normal_count = 1147
-    pneumonia_count = 3301
-
-    total = normal_count + pneumonia_count
-
-    return {
-        0: total / (2 * normal_count),
-        1: total / (2 * pneumonia_count)
-    }
