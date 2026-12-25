@@ -1,0 +1,51 @@
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env.local
+
+# Dataset
+data/*
+!data/.gitkeep
+
+# Model weights
+backend/models/*
+!backend/models/.gitkeep
+
+# Generated outputs
+outputs/*
+!outputs/graphs/
+!outputs/graphs/.gitkeep
+!outputs/reports/
+!outputs/reports/.gitkeep
+!outputs/explanations/
+!outputs/explanations/.gitkeep
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+# Ignore generated outputs, preserve folder placeholders
+outputs/graphs/*
+!outputs/graphs/.gitkeep
+
+outputs/reports/*
+!outputs/reports/.gitkeep
+
+outputs/explanations/*
+!outputs/explanations/.gitkeep
